@@ -166,7 +166,7 @@ body {
 }
 
 .menu-list.active {
-    max-height: auto;
+    max-height: fit-content;
     padding: 10px 15px;
     opacity: 1;
     visibility: visible;
