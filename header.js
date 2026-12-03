@@ -15,12 +15,17 @@ function buildHeader() {
       </h3>
 
       <div class="menu">
-        <button type="button" class="button button1" aria-label="Toggle Menu">
-          <span class="bar bar1"></span>
-          <span class="bar bar2"></span>
-          <span class="bar bar3"></span>
-          <span class="size-lock-track">Mailing-list</span>
-        </button>
+            <input type="checkbox" id="checkbox1" class="checkbox1">
+
+            <label for="checkbox1">
+                <div class="button button1">
+                    <span class="bar bar1"></span>
+                    <span class="bar bar2"></span>
+                    <span class="bar bar3"></span>
+                    <!-- Hidden width controller that expands the button layout when open -->
+                    <span class="size-lock-track">Mailing-list</span>
+                </div>
+            </label>
 
         <ul class="menu-list">
           <li><a href="${repoBase}/index.html">Home</a></li>
