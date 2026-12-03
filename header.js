@@ -1,37 +1,38 @@
+// Automatically detects '/repo-name' on github.io, or '' on localhost
+const pathParts = window.location.pathname.split("/").filter(Boolean);
+const repoBase = window.location.hostname.endsWith("github.io") && pathParts.length > 0
+  ? `/${pathParts[0]}`
+  : "";
+
 function buildHeader() {
   document.body.insertAdjacentHTML('afterbegin', `
     <div class="header">
-      <img src="/images/logo.png" alt="CNF Logo">
+      <img src="${repoBase}/images/logo.png" alt="CNF Logo">
       <h3>
         <span class="color1">Communities </span>
         <span class="color2">Network </span>
         <span class="color3">Foundation</span>
       </h3>
 
-        <div class="menu">
-            <input type="checkbox" id="checkbox1" class="checkbox1">
+      <div class="menu">
+        <button type="button" class="button button1" aria-label="Toggle Menu">
+          <span class="bar bar1"></span>
+          <span class="bar bar2"></span>
+          <span class="bar bar3"></span>
+          <span class="size-lock-track">Mailing-list</span>
+        </button>
 
-            <label for="checkbox1">
-                <div class="button button1">
-                    <span class="bar bar1"></span>
-                    <span class="bar bar2"></span>
-                    <span class="bar bar3"></span>
-                    <!-- Hidden width controller that expands the button layout when open -->
-                    <span class="size-lock-track">Mailing-list</span>
-                </div>
-            </label>
-
-            <ul class="menu-list">
-                <li><a href="/index.html">Home</a></li>
-                <li><a href="/finance.html">Finance</a></li>
-                <li><a href="/survey.html">Survey</a></li>               
-                <li><a href="/template.html">Templates</a></li>
-                <li><a href="/Mailing list for CNF Website/form.html">Mailing-list</a></li>
-                <li><a href="/about.html">About Us</a></li>
-                <li><a href="/topic.html">Topics</a></li>
-                <li><a href="/events.html">Events</a></li>
-            </ul>
-        </div>
+        <ul class="menu-list">
+          <li><a href="${repoBase}/index.html">Home</a></li>
+          <li><a href="${repoBase}/finance.html">Finance</a></li>
+          <li><a href="${repoBase}/survey.html">Survey</a></li>
+          <li><a href="${repoBase}/template.html">Templates</a></li>
+          <li><a href="${repoBase}/Mailing list for CNF Website/form.html">Mailing-list</a></li>
+          <li><a href="${repoBase}/about.html">About Us</a></li>
+          <li><a href="${repoBase}/topic.html">Topics</a></li>
+          <li><a href="${repoBase}/events.html">Events</a></li>
+        </ul>
+      </div>
     </div>
     <hr>
   `);
