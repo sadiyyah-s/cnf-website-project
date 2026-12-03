@@ -1,4 +1,5 @@
 document.body.insertAdjacentHTML('afterbegin',`
+
     <div class="header">
         <img src="images/logo.png">
         <h3>
@@ -25,7 +26,7 @@ document.body.insertAdjacentHTML('afterbegin',`
                 <a href="finance.html"><li>Finance</li></a>
                 <a href="survey.html"><li>Survey</li></a>
                 <a href="template.html"><li>Templates</li></a>
-                <a href="mailing-list.html"><li>Mailing-list</li></a>
+                <a href="Mailing List for CNF Website/Form.html"><li>Mailing-list</li></a>
                 <a href="about.html"><li>About Us</li></a>
                 <a href="topic.html"><li>Topics</li></a>
                 <a href="events.html"><li>Events</li></a>
