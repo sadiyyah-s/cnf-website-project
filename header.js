@@ -22,14 +22,14 @@ document.body.insertAdjacentHTML('afterbegin',`
             </label>
 
             <ul class="menu-list">
-                <a href="../index.html"><li>Home</li></a>
-                <a href="../finance.html"><li>Finance</li></a>
-                <a href="../survey.html"><li>Survey</li></a>
-                <a href="../template.html"><li>Templates</li></a>
-                <a href="../Mailing List for CNF Website/Form.html"><li>Mailing-list</li></a>
-                <a href="../about.html"><li>About Us</li></a>
-                <a href="../topic.html"><li>Topics</li></a>
-                <a href="../events.html"><li>Events</li></a>
+                <a href="index.html"><li>Home</li></a>
+                <a href="finance.html"><li>Finance</li></a>
+                <a href="survey.html"><li>Survey</li></a>
+                <a href="template.html"><li>Templates</li></a>
+                <a href="Mailing List for CNF Website/Form.html"><li>Mailing-list</li></a>
+                <a href="about.html"><li>About Us</li></a>
+                <a href="topic.html"><li>Topics</li></a>
+                <a href="events.html"><li>Events</li></a>
             </ul>
         </div>
     </div>
