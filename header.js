@@ -1,8 +1,9 @@
 // Automatically detects '/repo-name' on github.io, or '' on localhost
 const pathParts = window.location.pathname.split("/").filter(Boolean);
-const repoBase = window.location.hostname.endsWith("github.io") && pathParts.length > 0
-  ? `/${pathParts[0]}`
-  : "";
+
+const repoBase = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0] || ""}`
+    : "/cnf-website-project-main";
 
 function buildHeader() {
   document.body.insertAdjacentHTML('afterbegin', `
