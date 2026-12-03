@@ -26,7 +26,7 @@ function buildHeader() {
                 <li><a href="/finance.html">Finance</a></li>
                 <li><a href="/survey.html">Survey</a></li>               
                 <li><a href="/template.html">Templates</a></li>
-                    <li><a href="/Mailing list for CNF Website/form.html">Mailing-list</a></li>
+                <li><a href="/Mailing list for CNF Website/form.html">Mailing-list</a></li>
                 <li><a href="/about.html">About Us</a></li>
                 <li><a href="/topic.html">Topics</a></li>
                 <li><a href="/events.html">Events</a></li>
