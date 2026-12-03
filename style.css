@@ -187,35 +187,35 @@ hr {
 }
 
 .introduction {
-    padding-left: 40px;
-    padding-top: 40px;
+    padding-left: 20px;
     display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
 }
 
 .introduction h4 {
-    font-size: 30px;
+    font-size: clamp(1.5rem, 2vw, 2rem);
 }
 
 .introduction p {
-    font-size: 20px;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
     margin-bottom: 60px;
 }
 
 .introduction #button {
-    font-size: 20px;
+    font-size: clamp(1.2rem, 0.6rem + 2vw, 2rem);
     padding: 20px;
     border-radius: 90px;
-    margin-right: 30px;
+    margin-right: clamp(0.5rem, 0.3rem + 1vw, 1rem);
     background-color: #dda83a;
     text-decoration: none;
     color: black;
 }
 
 .introduction #link {
-    font-size: 20px;
+    font-size: clamp(1.2rem, 0.6rem + 2vw, 2rem);
     padding: 20px;
     border-radius: 90px;
-    margin-right: 30px;
     text-decoration: none;
     border: 1px solid #2257aa;
     color: #2257aa;
@@ -226,21 +226,22 @@ hr {
     color: white;
 }
 
-.introduction .img {
-    width: 400px;
-    height: 400px;
-    background-color: orangered;
+.introduction img{
+    width: clamp(300px, 20vw, 400px);
+    height: clamp(300px, 20vw, 400px);
     margin-top: 40px;
-    margin-left: 100px;
+    margin-right: 20px;
 }
 
 .whats-new {
-    padding-left: 40px;
     padding-top: 40px;
+    margin:5px;
 }
 
 .news-container {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
 }
 
 .news-item {
@@ -249,7 +250,7 @@ hr {
     background-color: #31a344;
     color: ivory;
     padding: 20px;
-    margin-right: 40px;
+    margin: 20px 0px;
     border-radius: 20px;
 }
 
