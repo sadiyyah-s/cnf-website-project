@@ -1,3 +1,7 @@
+:root {
+    /* Button size: min, preferred, max */
+    --btn: clamp(3.25rem, 15vw, 5.25rem);
+}
 
 body {
     margin: 0;
@@ -16,15 +20,15 @@ body {
 }
 
 .header img {
-    width:20%;
-    max-width:140px;
+    width: 20%;
+    max-width: 140px;
 }
 
 .header h3 {
     display: block;
-    font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+    font-size: clamp(1.5rem, 8vw, 3.5rem);
     margin: auto;
-    padding-right: 90px;
+    padding-right: var(--btn);
 }
 
 .color1 {
@@ -41,8 +45,8 @@ body {
 
 .menu {
     position: absolute;
-    right:0;
-    margin-right:5px;
+    right: 0;
+    margin-right: 5px;
     display: inline-flex;
     flex-direction: row;
     width: auto;
@@ -51,7 +55,7 @@ body {
     border-radius: 0.75rem;
     overflow: visible;
     transition: border-radius 0.2s ease;
-    flex-shrink: 0; 
+    flex-shrink: 0;
 }
 
 .menu.active {
@@ -67,21 +71,19 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    min-width: 5.25rem;
+    justify-content: center;
+    gap: calc(var(--btn) * 0.12);
+    min-width: var(--btn);
     width: 100%;
-    height: 4.875rem;
-    padding: 18px 15px;
+    height: calc(var(--btn) * 0.93);
+    padding: 0 calc(var(--btn) * 0.18);
     background: #000c2a;
     box-sizing: border-box;
-    border-radius: 1.125rem;
-    transition: padding 0.2s ease;
+    border-radius: calc(var(--btn) * 0.2);
 }
-
 
 .menu.active .button {
     border-radius: 0.75rem 0.75rem 0 0;
-    padding: 12px 15px;
 }
 
 .button:hover {
@@ -105,8 +107,9 @@ body {
 }
 
 .button .bar {
-    width: 3rem;
-    height: 0.375rem;
+    width: calc(var(--btn) * 0.57);
+    height: calc(var(--btn) * 0.07);
+    flex-shrink: 0;
     background-color: ivory;
     border-radius: 0.5rem;
     transition: all 0.3s ease-in-out;
@@ -116,12 +119,11 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-    margin-top: -0.125rem;
-    margin-left: -1rem;
+    margin: 0;
 }
 
 .menu.active .bar1 {
-    transform: translate(0, 0) rotate(45deg);
+    transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .menu.active .bar2 {
@@ -129,7 +131,7 @@ body {
 }
 
 .menu.active .bar3 {
-    transform: translate(0, 0) rotate(-45deg);
+    transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 .menu-list {

@@ -23,7 +23,7 @@ function buildHeader() {
                     <span class="bar bar2"></span>
                     <span class="bar bar3"></span>
                     <!-- Hidden width controller that expands the button layout when open -->
-                    <span class="size-lock-track">Mailing-list</span>
+                    <span class="size-lock-track">Newsletter</span>
                 </div>
             </label>
 
@@ -32,7 +32,7 @@ function buildHeader() {
           <li><a href="${repoBase}/finance.html">Finance</a></li>
           <li><a href="${repoBase}/survey.html">Survey</a></li>
           <li><a href="${repoBase}/template.html">Templates</a></li>
-          <li><a href="${repoBase}/Mailing list for CNF Website/form.html">Mailing-list</a></li>
+          <li><a href="${repoBase}/Newsletter page for CNF Website/mainpage.html">Newsletter</a></li>
           <li><a href="${repoBase}/about.html">About Us</a></li>
           <li><a href="${repoBase}/topic.html">Topics</a></li>
           <li><a href="${repoBase}/events.html">Events</a></li>
