@@ -76,7 +76,7 @@ async function askAI(message) {
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           message: message
@@ -90,7 +90,7 @@ async function askAI(message) {
       throw new Error(data.error || "AI request failed");
     }
 
-    document.getElementById('response').innerHTML= data.message
+    document.getElementById('response').innerHTML= data.response
       
     return data.reply;
 
