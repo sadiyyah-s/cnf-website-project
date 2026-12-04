@@ -90,9 +90,9 @@ async function askAI(message) {
       throw new Error(data.error || "AI request failed");
     }
 
-    return data.reply;
-    
     document.getElementById('response').innerHTML= data.message
+      
+    return data.reply;
 
   } catch (error) {
     console.error("AI Error:", error);
