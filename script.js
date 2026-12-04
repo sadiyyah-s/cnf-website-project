@@ -75,7 +75,7 @@ const chatMessages = document.getElementById("chatMessages");
 const questionInput = document.getElementById("question");
 const sendButton = document.getElementById("sendButton");
 
-// Stores the conversation
+// Store conversation history
 let conversation = [];
 
 // Configure Markdown
@@ -83,6 +83,7 @@ marked.setOptions({
     gfm: true,
     breaks: true
 });
+
 
 // Add a message to the chat
 function addMessage(role, content) {
@@ -105,11 +106,13 @@ function addMessage(role, content) {
 
     } else {
 
+        // Convert Markdown into HTML
         const html = marked.parse(content);
 
+        // Sanitize HTML
         message.innerHTML = DOMPurify.sanitize(html);
 
-        // Highlight code
+        // Highlight code blocks
         message.querySelectorAll("pre code").forEach(code => {
 
             if (window.hljs) {
@@ -125,7 +128,9 @@ function addMessage(role, content) {
             copyButton.addEventListener("click", async () => {
 
                 try {
+
                     await navigator.clipboard.writeText(code.textContent);
+
                     copyButton.textContent = "Copied!";
 
                     setTimeout(() => {
@@ -133,7 +138,9 @@ function addMessage(role, content) {
                     }, 1500);
 
                 } catch (error) {
+
                     copyButton.textContent = "Copy failed";
+
                 }
 
             });
@@ -152,21 +159,25 @@ function addMessage(role, content) {
 }
 
 
-// Send question to AI
+// Send message to Groq AI
 async function askAI(message) {
 
-    if (!message || !message.trim()) return;
+    if (!message.trim()) return;
 
+    // Display user message
     addMessage("user", message);
 
+    // Add user message to conversation
     conversation.push({
         role: "user",
         content: message
     });
 
     questionInput.value = "";
+
     sendButton.disabled = true;
 
+    // Show loading message
     const loadingMessage = addMessage("assistant", "Thinking...");
 
     try {
@@ -177,7 +188,7 @@ async function askAI(message) {
                 method: "POST",
 
                 headers: {
-                    "Content-Type": "application/json",
+                    "Content-Type": "application/json"
                 },
 
                 body: JSON.stringify({
@@ -186,24 +197,31 @@ async function askAI(message) {
             }
         );
 
+        // Read response
         const data = await response.json();
 
+        // Check HTTP errors
         if (!response.ok) {
-            throw new Error(data.error || "AI request failed");
+            throw new Error(
+                data.error || "HTTP error: " + response.status
+            );
         }
 
-        if (typeof data.response !== "string") {
-            throw new Error("Invalid AI response");
+        // Check AI response
+        if (!data.response || typeof data.response !== "string") {
+            throw new Error("The server did not return a valid AI response.");
         }
 
+        // Save AI response
         conversation.push({
             role: "assistant",
             content: data.response
         });
 
-        // Replace loading message
+        // Remove loading message
         loadingMessage.remove();
 
+        // Display AI response
         addMessage("assistant", data.response);
 
     } catch (error) {
@@ -213,15 +231,17 @@ async function askAI(message) {
         loadingMessage.textContent =
             "Sorry, something went wrong: " + error.message;
 
-        // Remove failed user request from conversation
+        // Remove failed user message
         conversation.pop();
 
     } finally {
 
         sendButton.disabled = false;
+
         questionInput.focus();
 
     }
+
 }
 
 
