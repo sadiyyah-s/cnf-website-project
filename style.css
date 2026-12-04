@@ -229,8 +229,8 @@ hr {
 }
 
 .introduction img{
-    width: clamp(300px, 20vw, 400px);
-    height: clamp(300px, 20vw, 400px);
+    width: 400px;
+    height: 300px;
     margin-top: 40px;
     margin-right: 20px;
 }
