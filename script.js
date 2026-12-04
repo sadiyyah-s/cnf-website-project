@@ -92,7 +92,7 @@ async function askAI(message) {
 
     document.getElementById('response').innerHTML= data.response
       
-    return data.reply;
+    return data.response;
 
   } catch (error) {
     console.error("AI Error:", error);
