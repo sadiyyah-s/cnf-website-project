@@ -72,7 +72,7 @@ document.querySelectorAll(".closeAll").forEach(function (button) {
 async function askAI(message) {
   try {
     const response = await fetch(
-      "https://my-groq-api.jackmcsnoop.workers.dev",
+      "https://groq-api.jackstermcleod.workers.dev/"
       {
         method: "POST",
         headers: {
