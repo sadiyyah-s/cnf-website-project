@@ -90,7 +90,7 @@ async function askAI(message) {
       throw new Error(data.error || "AI request failed");
     }
 
-    document.getElementById('response').innerHTML= data.response
+    document.getElementById('response').textContent= data.response
       
     return data.response;
 
