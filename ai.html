@@ -21,9 +21,51 @@ href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-
 </head>
 <body>
   <fieldset>
-      <legend>AI</legend>
-      <input type="text" placeholder="Enter your question" name="question" id="question">
-      <button onclick="askAI(document.getElementById('question').value)">Submit</button>
+
+<div class="chat-container">
+
+    <header class="chat-header">
+        <div class="ai-logo">AI</div>
+
+        <div>
+            <h2>AI Assistant</h2>
+            <p>Powered by Groq</p>
+        </div>
+
+        <span class="online-status">Online</span>
+    </header>
+
+    <div id="chatMessages" class="chat-messages">
+
+        <div class="welcome-message">
+            <h1>How can I help?</h1>
+            <p>Ask me anything. I can explain, code,
+            summarise and help you learn.</p>
+        </div>
+
+    </div>
+
+    <form id="chatForm" class="chat-input-area">
+
+        <textarea
+            id="question"
+            placeholder="Message your AI..."
+            rows="1"
+            required
+        ></textarea>
+
+        <button type="submit" id="sendButton">
+            Send &#10148;
+        </button>
+
+    </form>
+
+    <p class="chat-disclaimer">
+        AI can make mistakes. Check important information.
+    </p>
+
+</div>
+
   </fieldset>
   <p id="response"></p>
 </body>
