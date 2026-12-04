@@ -85,7 +85,7 @@ async function askAI(message) {
     );
 
     const data = await response.json();
-    document.getElementById('response').innerHTML(data.message)
+    document.getElementById('response').innerHTML= data.message
 
     if (!response.ok) {
       throw new Error(data.error || "AI request failed");
