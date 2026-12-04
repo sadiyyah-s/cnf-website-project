@@ -69,33 +69,167 @@ document.querySelectorAll(".closeAll").forEach(function (button) {
 });
 
 
-async function askAI(message) {
-  try {
-    const response = await fetch(
-      "https://groq-api.jackstermcleod.workers.dev/",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message: message
-        })
-      }
-    );
 
-    const data = await response.json();
-      
-    if (!response.ok) {
-      throw new Error(data.error || "AI request failed");
+const chatForm = document.getElementById("chatForm");
+const chatMessages = document.getElementById("chatMessages");
+const questionInput = document.getElementById("question");
+const sendButton = document.getElementById("sendButton");
+
+// Stores the conversation
+let conversation = [];
+
+// Configure Markdown
+marked.setOptions({
+    gfm: true,
+    breaks: true
+});
+
+// Add a message to the chat
+function addMessage(role, content) {
+
+    const welcome = document.querySelector(".welcome-message");
+
+    if (welcome) {
+        welcome.remove();
     }
 
-    document.getElementById('response').textContent= data.response
-      
-    return data.response;
+    const message = document.createElement("div");
 
-  } catch (error) {
-    console.error("AI Error:", error);
-    return "Sorry, something went wrong connecting to the AI.";
-  }
+    message.className = role === "user"
+        ? "chat-message user-message"
+        : "chat-message ai-message";
+
+    if (role === "user") {
+
+        message.textContent = content;
+
+    } else {
+
+        const html = marked.parse(content);
+
+        message.innerHTML = DOMPurify.sanitize(html);
+
+        // Highlight code
+        message.querySelectorAll("pre code").forEach(code => {
+
+            if (window.hljs) {
+                hljs.highlightElement(code);
+            }
+
+            // Create copy button
+            const copyButton = document.createElement("button");
+
+            copyButton.className = "copy-code";
+            copyButton.textContent = "Copy";
+
+            copyButton.addEventListener("click", async () => {
+
+                try {
+                    await navigator.clipboard.writeText(code.textContent);
+                    copyButton.textContent = "Copied!";
+
+                    setTimeout(() => {
+                        copyButton.textContent = "Copy";
+                    }, 1500);
+
+                } catch (error) {
+                    copyButton.textContent = "Copy failed";
+                }
+
+            });
+
+            code.parentElement.appendChild(copyButton);
+
+        });
+
+    }
+
+    chatMessages.appendChild(message);
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return message;
 }
+
+
+// Send question to AI
+async function askAI(message) {
+
+    if (!message || !message.trim()) return;
+
+    addMessage("user", message);
+
+    conversation.push({
+        role: "user",
+        content: message
+    });
+
+    questionInput.value = "";
+    sendButton.disabled = true;
+
+    const loadingMessage = addMessage("assistant", "Thinking...");
+
+    try {
+
+        const response = await fetch(
+            "https://groq-api.jackstermcleod.workers.dev/",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    messages: conversation
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI request failed");
+        }
+
+        if (typeof data.response !== "string") {
+            throw new Error("Invalid AI response");
+        }
+
+        conversation.push({
+            role: "assistant",
+            content: data.response
+        });
+
+        // Replace loading message
+        loadingMessage.remove();
+
+        addMessage("assistant", data.response);
+
+    } catch (error) {
+
+        console.error("AI Error:", error);
+
+        loadingMessage.textContent =
+            "Sorry, something went wrong: " + error.message;
+
+        // Remove failed user request from conversation
+        conversation.pop();
+
+    } finally {
+
+        sendButton.disabled = false;
+        questionInput.focus();
+
+    }
+}
+
+
+// Handle form submission
+chatForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    askAI(questionInput.value);
+
+});
