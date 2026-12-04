@@ -1,73 +1,95 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-  <link rel="stylesheet" href="style.css">
-  
-<!-- Markdown rendering -->
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-<!-- HTML security -->
-<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+    <meta charset="UTF-8">
 
-<!-- Code syntax highlighting -->
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <title>AI Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- HTML security -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+    <!-- Code syntax highlighting -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
 
 </head>
+
 <body>
-  <fieldset>
 
-<div class="chat-container">
+    <fieldset>
 
-    <header class="chat-header">
-        <div class="ai-logo">AI</div>
+        <div class="chat-container">
 
-        <div>
-            <h2>AI Assistant</h2>
-            <p>Powered by Groq</p>
+            <header class="chat-header">
+
+                <div class="ai-logo">AI</div>
+
+                <div>
+                    <h2>AI Assistant</h2>
+                    <p>Powered by Groq</p>
+                </div>
+
+                <span class="online-status">Online</span>
+
+            </header>
+
+
+            <div id="chatMessages" class="chat-messages">
+
+                <div class="welcome-message">
+
+                    <h1>How can I help?</h1>
+
+                    <p>
+                        Ask me anything. I can explain, code,
+                        summarise and help you learn.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="chatForm" class="chat-input-area">
+
+                <textarea
+                    id="question"
+                    placeholder="Message your AI..."
+                    rows="1"
+                    required
+                ></textarea>
+
+                <button type="submit" id="sendButton">
+                    Send &#10148;
+                </button>
+
+            </form>
+
+
+            <p class="chat-disclaimer">
+                AI can make mistakes. Check important information.
+            </p>
+
         </div>
 
-        <span class="online-status">Online</span>
-    </header>
+    </fieldset>
 
-    <div id="chatMessages" class="chat-messages">
 
-        <div class="welcome-message">
-            <h1>How can I help?</h1>
-            <p>Ask me anything. I can explain, code,
-            summarise and help you learn.</p>
-        </div>
+    <!-- Your JavaScript -->
+    <script src="script.js"></script>
 
-    </div>
-
-    <form id="chatForm" class="chat-input-area">
-
-        <textarea
-            id="question"
-            placeholder="Message your AI..."
-            rows="1"
-            required
-        ></textarea>
-
-        <button type="submit" id="sendButton">
-            Send &#10148;
-        </button>
-
-    </form>
-
-    <p class="chat-disclaimer">
-        AI can make mistakes. Check important information.
-    </p>
-
-</div>
-
-  </fieldset>
-  <p id="response"></p>
 </body>
-<script src="script.js"></script>
+
 </html>
