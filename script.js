@@ -85,13 +85,14 @@ async function askAI(message) {
     );
 
     const data = await response.json();
-    document.getElementById('response').innerHTML= data.message
-
+      
     if (!response.ok) {
       throw new Error(data.error || "AI request failed");
     }
 
     return data.reply;
+    
+    document.getElementById('response').innerHTML= data.message
 
   } catch (error) {
     console.error("AI Error:", error);
