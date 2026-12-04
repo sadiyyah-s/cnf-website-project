@@ -96,5 +96,4 @@ async function askAI(message) {
     console.error("AI Error:", error);
     return "Sorry, something went wrong connecting to the AI.";
   }
-    document.getElementByID("response").innerHTML(response)
 }
