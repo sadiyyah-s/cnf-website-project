@@ -279,6 +279,7 @@ hr {
 
 .calendar-dates .has-event {
     color:#dda83a;
+    text-decoration:underline;
 }
 
 .calendar-dates .active-date {
