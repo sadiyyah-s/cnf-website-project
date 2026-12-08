@@ -29,6 +29,7 @@ body {
     font-size: clamp(1.5rem, 8vw, 3.5rem);
     margin: auto;
     padding-right: var(--btn);
+    font-family: 'Times New Roman', Times, serif;
 }
 
 .color1 {
