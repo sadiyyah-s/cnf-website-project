@@ -1134,3 +1134,29 @@ body:has(.Info.active)::before {
     }
 }
 
+.FAQ{
+    font-size: 40px;
+    text-align: center;
+}
+
+.dropdown{
+    text-align: center;
+    border:#174A7E 1px solid;
+    padding:10px;
+    margin:10px;
+    border-radius:90px;
+}
+.question{
+    border:none;
+    font-size:25px;
+    color:blue;
+    background:none;
+
+}
+.answer{
+    display:none;
+}
+
+.answer.active{
+    display:block;
+}
