@@ -244,7 +244,7 @@ hr {
 .news-container {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: space-evenly;
 }
 
 .news-item {
@@ -1179,45 +1179,64 @@ body {
     margin: 30px auto;
 }
 
+.card-container{
+    display:flex;
+    flex-wrap: wrap;
+    margin:30px 30px;
+    gap:30px;
+    justify-content: space-evenly;
+}
 
 .card {
-    display: flex;
-    flex-direction: column 1fr 1fr 1fr;
-    gap: 24px;
-}
-
-
-.card img {
-    width: fit-content;
-    height: 113px;
-    object-fit: cover;
-    display: block;
-}
-
-
-.card a {
-    background-color: #ffae00;
-    height: 65px;
+    height: 150px;
     display: flex;
     justify-content: center;
     align-items: center;
-
-    color: black;
-    font-size: 16px;
+    width:300px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: white;
+    font-size: 25px;
     font-weight: bold;
-    text-decoration: underline;
+    text-decoration: none;
     text-align: center;
-
-    padding: 0 10px;
 }
 
-
-.card a:hover {
-    background-color: #e69b00;
+.card:hover {
+    color: #e69b00;
     cursor: pointer;
 }
+
 @media (max-width: 700px) {
 .container {
 grid-template-columns: repeat(2, 1fr);
 }
+}
+
+.biodiversity{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("images/bio.jpg");
+}
+
+.climate{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("images/climate.jpg");
+}
+
+.communities{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("images/communities.png");
+}
+
+.cars{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("images/cars.jpg");
+}
+
+.energy{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("images/energy.png");
+}
+
+.retrofit{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("images/retrofit.jpg");
+}
+
+.trees{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("images/trees.jpg");
 }
