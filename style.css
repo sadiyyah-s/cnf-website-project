@@ -1297,3 +1297,119 @@ details[open] .questionnaire-heading{
     background: #86efac;
     cursor: not-allowed;
 }
+
+.donations-page {
+    width: 90%;
+    margin: auto;
+}
+
+.donations-page h1 {
+    text-align: center;
+    margin: 30px;
+}
+
+.donations-introduction {
+    background-color: #f2f2f2;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.donations-information {
+    margin: 30px 0;
+}
+
+.donations-information h2 {
+    text-align: center;
+}
+
+.donations-reasons {
+    display: flex;
+    gap: 15px;
+}
+
+.donations-reason {
+    background-color: #f2f2f2;
+    border: 1px solid #ccc;
+    padding: 15px;
+    width: 33.3%;
+}
+
+.donations-form-section {
+    background-color: #f2f2f2;
+    padding: 20px;
+    margin: 30px 0;
+}
+
+.donations-form-section h2 {
+    text-align: center;
+}
+
+.donations-form-section > p {
+    text-align: center;
+}
+
+.donation-frequency {
+    margin: 20px 0;
+}
+
+.donation-frequency label {
+    margin-right: 20px;
+}
+
+.donation-options {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.donation-options label {
+    background-color: white;
+    border: 1px solid #aaa;
+    padding: 15px;
+    width: 25%;
+    text-align: center;
+    cursor: pointer;
+}
+
+#customAmount {
+    display: block;
+    padding: 10px;
+    margin-top: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.donation-button {
+    background-color: #000c2a;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.donations-thank-you {
+    background-color: #f2f2f2;
+    padding: 20px;
+    margin: 30px 0;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .donations-reasons {
+        flex-direction: column;
+    }
+
+    .donations-reason {
+        width: auto;
+    }
+
+    .donation-options {
+        flex-wrap: wrap;
+    }
+
+    .donation-options label {
+        width: 40%;
+    }
+}
