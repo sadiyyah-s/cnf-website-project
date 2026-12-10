@@ -1130,3 +1130,54 @@ grid-template-columns: repeat(2, 1fr);
 .trees{
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("images/trees.jpg");
 }
+
+.contact-form {
+    width: 90%;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form legend {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.contact-form textarea{
+    max-width: 100%;
+}
+.contact-form button{
+    font-size: 1rem;
+    background-color:#b7c2d1;
+    color: black;
+    border-radius: 90px;
+    border: none;
+    padding: 10px;
+}
+
+.contact-form button:hover{
+    background-color:#2257aa;
+    color: white;
+}
