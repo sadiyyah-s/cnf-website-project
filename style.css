@@ -1181,3 +1181,119 @@ grid-template-columns: repeat(2, 1fr);
     background-color:#2257aa;
     color: white;
 }
+
+
+.questionnaire-accordion{
+    max-width: 90%;
+    margin: 2rem auto;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.questionnaire-heading{
+    list-style: none;
+    padding: 1.25rem 1.75rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    user-select: none;
+}
+
+.questionnaire-heading::-webkit-details-marker{
+    display: none;
+}
+
+.questionnaire-heading:hover{
+    background: #f1f5f9;
+}
+
+.toggle-icon{
+    font-weight: 400;
+    color: #16a34a;
+    transition: transform 0.2s ease;
+    font-size: 1.4rem;
+}
+    
+details[open] .toggle-icon{
+    transform: rotate(45deg);
+}
+
+details[open] .questionnaire-heading{
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.questionnaire-body{
+    width:90%;
+    margin: 2rem auto;
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.form-group{
+    margin-bottom: 1.5rem;
+}
+
+.questionnaire-body label{
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.45rem;
+    font-size: 0.98rem;
+}
+
+.questionnaire-body .required-star{
+    color: #dc2626;
+}
+
+.questionnaire-body .helper-text{
+    display: block;
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: -0.25rem;
+    margin-bottom: 0.45rem;
+}
+
+.questionnaire-body textarea, .questionnaire-body input[type="email"], .questionnaire-body input[type="text"]{
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.questionnaire-body textarea{
+    resize: vertical;
+    min-height: 95px;
+}
+
+.questionnaire-body textarea:focus, .questionnaire-body input:focus{
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.questionnaire-body button{
+    width: 100%;
+    padding: 0.85rem;
+    background: #16a34a;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.questionnaire-body button:disabled{
+    background: #86efac;
+    cursor: not-allowed;
+}

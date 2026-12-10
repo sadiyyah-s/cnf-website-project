@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Energy Questionnaire</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="header.js"></script>
+    <details class="questionnaire-accordion">
+        <summary class="questionnaire-heading">
+            <span>September 2026 - Drought (Click to Open)</span>
+            <span class="toggle-icon">+</span>
+        </summary>
+        <div class="questionnaire-body">
+            <form id="weather-questionnaire" action="" method="POST">
+                <div class="form-group">
+                    <span class="question-title">1. Do you believe this year's extreme weather is… <span class="required-star">*</span></span>
+                    <label class="radio-option"><input type="radio" name="1_Extreme_Weather_Cause" value="Due to global warming" required />due to global warming</label>
+                    <label class="radio-option"><input type="radio" name="1_Extreme_Weather_Cause" value="Just a natural event" />just a natural event</label>
+                    <label class="radio-option"><input type="radio" name="1_Extreme_Weather_Cause" value="Due to some other reason" id="other-radio" />due to some other reason</label>
+                    <div class="other-specify-box">
+                        <label for="other-reason" class="helper-text">If other reason, please specify</label>
+                        <input type="text" id="other-reason" name="1b_Other_Reason_Specified" placeholder="Please specify..." />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="q2">2. How has this extreme weather affected your home, garden, work, environment, health, local wildlife, waterways,… <span class="required-star">*</span></label>
+                    <textarea id="q2" name="2_Extreme_Weather_Effects" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="q3">3. What measures have you taken to reduce the effects of these ultra dry conditions? <span class="required-star">*</span></label>
+                    <textarea id="q3" name="3_Measures_Taken" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="q4">4. What are your plans for reducing the effects of such weather events in the future? <span class="required-star">*</span></label>
+                    <textarea id="q4" name="4_Future_Plans" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="q5">5. Does your home have sufficient elements to cope with the same conditions next year, like air conditioning, insulation, sun canopies over the windows,… <span class="required-star">*</span></label>
+                    <textarea id="q5" name="5_Home_Readiness" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="q6">6. Do you intend to invest in measures to alleviate extreme weather before next summer? If so, what measures? <span class="required-star">*</span></label>
+                    <textarea id="q6" name="6_Planned_Investments" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="email">Please provide your email <span class="required-star">*</span></label>
+                    <input type="email" id="email" name="Email" required />
+                </div>
+                <div class="form-group">
+                    <label for="postcode">Please provide your postcode – Last two letters are not required <span class="required-star">*</span>/label>
+                    <span class="helper-text">Example: LE13 5</span>
+                    <input type="text" id="postcode" name="Partial_Postcode" placeholder="LE13 5" pattern="^[A-Za-z]{1,2}[0-9][A-Za-z0-9]?\s?[0-9]$" title="Enter the outward code and first digit of the inward code (e.g., LE13 5)" required/>
+                </div>
+                <button type="submit" id="submit-btn">Submit Questionnaire</button>
+            </form>
+        </div>
+    </details>
+    <details class="questionnaire-accordion">
+        <summary class="questionnaire-heading">
+            <span>November 2026 - Home Energy Questionnaire (Click to Open)</span>
+            <span class="toggle-icon">+</span>
+        </summary>
+        <div class="questionnaire-body">
+            <form action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="7a9a35af-a0f6-4af1-9f94-8794d61e2545">
+                <div class="form-group">
+                    <label for="q1"> 1. What energy-related problems do you experience in your home, such as cold rooms, draughts, damp, or difficulty keeping the home comfortable? <span class="required-star">*</span></label>
+                    <textarea id="q1" name="1_Energy_Problems" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="q2">2. How do energy costs affect the way you heat or use energy in your home? <span class="required-star">*</span></label>
+                <textarea id="q2" name="2_Energy_Costs_Impact" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="q3">3. What do you think makes your home harder or easier to keep warm and energy-efficient? <span class="required-star">*</span></label>
+                    <textarea id="q3" name="3_Warmth_And_Efficiency_Factors" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="q4">4. What changes have you already made to reduce energy use or improve comfort, and what difference have they made? <span class="required-star">*</span></label>
+                    <textarea id="q4" name="4_Changes_Already_Made" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="q5">5. If you could make improvements to your home—such as adding loft insulation, upgrading heating controls, or installing solar panels—which would you choose first, and what support or information would help you do it? <span class="required-star">*</span></label>
+                    <textarea id="q5" name="5_Preferred_Improvements" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="email">Please provide your email <span class="required-star">*</span></label>
+                    <input type="email" id="email" name="Email" required />
+                </div>
+                <div class="form-group">
+                    <label for="postcode">Please provide your postcode – Last two letters are not required <span class="required-star">*</span></label>
+                    <span class="helper-text">Example: LE13 5</span>
+                    <input type="text" id="postcode" name="Partial_Postcode" placeholder="LE13 5" pattern="^[A-Za-z]{1,2}[0-9][A-Za-z0-9]?\s?[0-9]$" title="Enter the outward code and first digit of the inward code (e.g., LE13 5)" required/>
+                </div>
+                <button type="submit" id="submit-btn">Submit Questionnaire</button>
+            </form>
+        </div>
+    </details>
+
+  <script>
+    document.getElementById('energy-questionnaire').addEventListener('submit', function () {
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+    });
+  </script>
+
+</body>
+</html>
+
