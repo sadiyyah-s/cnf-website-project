@@ -24,7 +24,7 @@ function buildHeader() {
                     <span class="bar bar2"></span>
                     <span class="bar bar3"></span>
                     <!-- Hidden width controller that expands the button layout when open -->
-                    <span class="size-lock-track">Newsletter</span>
+                    <span class="size-lock-track">Questionnaire</span>
                 </div>
             </label>
 
