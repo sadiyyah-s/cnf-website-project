@@ -30,7 +30,7 @@ function buildHeader() {
 
         <ul class="menu-list">
           <li><a href="${repoBase}/index.html">Home</a></li>
-          <li><a href="${repoBase}/finance.html">Finance</a></li>
+          <li><a href="${repoBase}/Donation.html">Donations</a></li>
           <li><a href="${repoBase}/FAQ.html">FAQ</a></li>
           <li><a href="${repoBase}/Newsletter page for CNF Website/mainpage.html">Newsletter</a></li>
           <li><a href="${repoBase}/about.html">About Us</a></li>
