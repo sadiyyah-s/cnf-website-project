@@ -38,6 +38,7 @@ function buildHeader() {
           <li><a href="${repoBase}/events.html">Events</a></li>
           <li><a href="${repoBase}/ai.html">AI</a></li>
           <li><a href="${repoBase}/contact.html">Contact</a></li>
+          <li><a href="${repoBase}/questionnaire.html">Questionnaire</a></li>
         </ul>
       </div>
     </div>
