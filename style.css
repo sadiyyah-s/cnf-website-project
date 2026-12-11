@@ -253,8 +253,50 @@ hr {
     background-color: #31a344;
     color: ivory;
     padding: 20px;
-    margin: 20px 0px;
+    margin: auto 0;
     border-radius: 20px;
+}
+
+.news-item h5{
+    font-size:20px;
+    margin:20px 0;
+}
+
+.news-item p{
+    font-size:16px;
+    margin:10px 0;
+}
+
+
+.card-slider{
+    font-size:40px;
+    border-radius: 90px;
+    height:fit-content;
+    background:transparent;
+    border:none;
+    color:#686868;
+    margin: auto 0;
+}
+
+.card-slider:hover{
+    color:rgb(0, 0, 0);
+}
+
+.news-item:nth-child(2), .news-item:nth-child(6){
+    display:none;
+}
+
+.news-item:nth-child(4){
+    width:350px;
+    height:450px;
+}
+
+.news-item:nth-child(4) h5{
+    font-size:25px;
+}
+
+.news-item:nth-child(4) p{
+    font-size:20px;
 }
 
 .accordian {
